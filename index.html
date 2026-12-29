@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>企业业务复核助手 · 对账、报价与内容审核 | 佳豪</title>
+<meta name="description" content="同为 24,000 元，两笔错款如何互相抵消？切换回单、试算折扣、核对营销卖点，逐项查看触发复核的依据。虚构业务样本，浏览器内运行。">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="企业业务复核助手 · 佳豪">
+<meta property="og:description" content="切换一张回单，修改一分报价，看看业务规则如何决定下一步。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lipeh1.github.io/business-review-demo/cover.png">
+<meta name="theme-color" content="#0f254a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2042%2042%22%3E%3Crect%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2210%22%20fill%3D%22%23154bc2%22%2F%3E%3Cpath%20d%3D%22M8%2024v6h10l6-6V10h-6v12l-2%202z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M28%2010h6v20h-6z%22%20fill%3D%22%23a2e9f9%22%2F%3E%3Cpath%20d%3D%22M8%2010h6v6H8z%22%20fill%3D%22%2392eac0%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{--ink:#132641;--muted:#536780;--cobalt:#154bc2;--pale:#eaf1ff;--paper:#fff;--back:#f3f6fa;--rule:#d7e0eb;--green:#126450;--gp:#e4f6eb;--rust:#9b3c07;--rp:#fff0df;--navy:#0f254a;--mono:'Cascadia Mono',Consolas,monospace;--sans:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{font:16px/1.6 var(--sans);color:var(--ink);background:var(--back);margin:0;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}body,button,select,input,textarea{font-family:var(--sans)}input,select,textarea,button{font-size:inherit;color:inherit}button,select,a{cursor:pointer}button,a{touch-action:manipulation}a{color:var(--cobalt);text-decoration:none}button{padding:0;background:none;border:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #3974ed;outline-offset:4px}button:hover,a:hover{filter:brightness(.89)}h1,h2,h3,p,ul,figure,blockquote,ol{margin:0}h1,h2,h3{line-height:1.26;text-wrap:balance}p{overflow-wrap:anywhere}svg{display:block}small{font-size:13px}strong{font-weight:700}b{font-weight:650}code,.num,.eyebrow,.caps,.pg{font-family:var(--mono)}.num{font-variant-numeric:tabular-nums;letter-spacing:-.025em}.muted{color:var(--muted)}.ink{color:var(--ink)}.cobalt{color:var(--cobalt)}.dash{height:1px;background:var(--rule)}.wrap{max-width:1232px;padding:0 36px;margin:auto}.sitehead{background:#fff;border-bottom:1px solid var(--rule)}.sitehead .wrap,.brand,.tools,.row,.push,.tagline,.eyebrow,.endrow,.phead,.cta{display:flex;align-items:center;gap:12px}.sitehead .wrap,.push,.endrow,.phead{justify-content:space-between}.sitehead .wrap{min-height:72px}.mark{width:37px;height:37px;flex:none}.brand{font-weight:800;font-size:21px;letter-spacing:.04em;color:var(--ink)}.brand small{font-weight:500;padding-left:14px;letter-spacing:0;border-left:1px solid var(--rule);font-size:14px;color:var(--muted)}.tools{font-size:14px;gap:20px}.tools a{font-weight:600}.tool,.sub,.cta,.major{border-radius:7px;min-height:40px;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;line-height:1.4}.tool,.sub{background:#fff;color:var(--ink);border:1px solid #b9c8db}.major,.cta{background:var(--cobalt);color:#fff}.eyebrow{font-size:13px;font-weight:700;color:var(--cobalt);letter-spacing:.09em}.eyebrow:before{content:"";height:3px;width:23px;background:currentColor}.hero{display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;background:var(--navy);color:white;border-radius:16px;margin-top:26px;position:relative}.pitch{padding:34px 0 36px 39px;align-self:center;z-index:1}.pitch .eyebrow{color:#b1d2ff;font-family:var(--sans);letter-spacing:.09em}.hero h1{font-size:clamp(34px,3.3vw,49px);letter-spacing:-.035em;margin:15px 0 14px;line-height:1.25}.pitch p{font-size:16px;color:#d9e6ff;max-width:32em;line-height:1.8}.heroart{position:relative;align-self:stretch;min-height:246px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 52% 77%,#2350a4,transparent 70%)}.heroart svg{width:100%;height:100%;max-height:276px}.herofoot{margin-top:21px;display:flex;align-items:center;gap:14px;color:#b6c8e8}.herofoot a{color:white;font-weight:650;border-bottom:1px solid #88a3d3}.herofoot small{font-size:12.5px}.tabs{margin:25px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tabs button{color:#435976;font-size:16px;display:flex;gap:12px;align-items:center;text-align:left;padding:14px 19px;min-height:62px;background:transparent;border-radius:9px 9px 0 0;border:1px solid transparent;border-bottom-width:0}.tabs button[aria-pressed=true]{background:white;color:var(--cobalt);box-shadow:inset 0 3px var(--cobalt);border-color:var(--rule);position:relative;bottom:-1px;z-index:2}.tabs .num{font-size:15px;padding:3px 7px;border-radius:5px;background:#e2e8f0}.tabs button[aria-pressed=true] .num{color:white;background:var(--cobalt)}.tabs b{font-weight:700}.tabs small{font-size:13px;margin-left:auto;color:var(--muted)}.case{background:white;border:1px solid var(--rule);border-radius:0 0 14px 14px;padding:29px 32px 21px}.case[hidden]{display:none}.casehead{display:flex;align-items:flex-start;gap:18px;justify-content:space-between;margin-bottom:22px}.case h2{font-size:clamp(23px,2.2vw,31px);letter-spacing:-.03em}.casehead p{color:var(--muted);margin-top:8px;max-width:54em}.casehead button{white-space:nowrap;flex:none}.switch{display:inline-flex;align-items:center;gap:3px;background:#eef2f7;padding:4px;border-radius:8px;flex-wrap:wrap}.switch button{font-size:14px;font-weight:600;padding:7px 14px;min-height:36px;color:var(--muted);border-radius:5px}.switch [aria-pressed=true]{background:#fff;color:var(--cobalt);box-shadow:0 1px 4px #13264120}.numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0 18px;gap:10px}.numbers>div{border-left:1px solid var(--rule);padding-left:20px}.numbers>div:first-child{border:0;padding:0}.numbers span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.numbers b{font:700 clamp(22px,2.05vw,30px)/1.17 var(--mono);letter-spacing:-.04em;white-space:nowrap}.money{font-family:var(--mono);font-size:15px;text-align:right}.numbers .warn,.warn{color:var(--rust)}.ok{color:var(--green)}.tablebox{overflow:auto;max-width:100%;container-type:inline-size;max-height:480px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}thead{position:sticky;inset-block-start:0;background:#eef3f9;z-index:2}th,td{text-align:left;padding:11px 15px;white-space:nowrap;border-bottom:1px solid #e3e9f1}thead th{font-size:13px;color:#435976;font-weight:650}tbody th{position:sticky;inset-inline-start:0;background:#fff;font-family:var(--mono);font-size:15px;font-weight:600}tr:last-child td,tr:last-child th{border-color:var(--rule)}tr.flag td,tr.flag th{background:#fff9f1}.tRight{text-align:right}.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:3px 10px;border-radius:5px;color:var(--green);background:var(--gp)}.status.warn{background:var(--rp);color:var(--rust)}.note{color:var(--muted);font-size:13px}.prompt{display:flex;align-items:flex-start;gap:13px;border-left:3px solid var(--cobalt);background:var(--pale);padding:14px 17px;margin-top:15px;border-radius:0 7px 7px 0;font-size:14px;line-height:1.7}.prompt strong{white-space:nowrap;color:#0f45b1}.footbox{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding-top:18px;margin-top:18px;border-top:1px solid var(--rule)}.footbox p{font-size:13.5px;color:var(--muted);line-height:1.75}.footbox strong{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}.fieldui{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;align-items:start}.fieldgroup{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}.field{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:0}input,select,textarea{display:block;width:100%;padding:10px 12px;border-radius:6px;background:#fff;border:1px solid #b6c4d8;font-weight:500;min-height:43px;line-height:1.5}textarea{resize:vertical;min-height:95px}.paper{padding:20px 23px;border:1px solid var(--rule);border-radius:10px;background:#f7f9fd}.caps{letter-spacing:.07em;font-weight:700;font-size:12px;color:var(--cobalt)}.paper h3{font-size:19px;margin:6px 0 10px}.paper .num{font-size:16px}.calc{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);gap:12px;font-size:14px}.calc span{color:var(--muted)}.calc:last-of-type{border-bottom:0}.calc b{text-align:right}.source{font-size:14px;padding:15px 16px;border:1px solid var(--rule);border-radius:7px;background:#f8fafc;line-height:1.8}.source b{color:var(--cobalt)}.quote{margin-top:14px;font-size:15px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}.quotelabel{display:flex;justify-content:space-between;gap:10px;padding-top:16px}.note strong{color:var(--ink)}.reasons{margin-top:13px;display:grid;gap:8px}.reasons p{display:flex;align-items:flex-start;gap:9px;font-size:14px}.reasons b{font-weight:650;flex-shrink:0}.appeal{background:var(--navy);color:#fff;margin-top:22px;padding:29px 32px;border-radius:13px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}.appeal h2{font-size:24px}.appeal p{color:#d5e4ff;font-size:14px;margin-top:8px}.appeal button{background:white;color:var(--cobalt)}.endrow{padding:18px 2px 32px;color:var(--muted);font-size:13px}.endrow a{white-space:nowrap}.only-print,.phead,.pg{display:none}.cta-copy{white-space:pre-wrap;margin:17px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:19px 25px;line-height:1.85}.cta-copy b{font-size:17px}.cta-copy .row{margin-top:16px;flex-wrap:wrap}.cta-copy [role=status]{font-size:14px;color:var(--green)}.sro{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.tagline{align-items:flex-start}.tagline span{flex-shrink:0}.fact{display:grid;gap:4px;margin:13px 0}.fact .row{gap:10px;font-size:14px}.fact .num{font-size:13px;color:var(--cobalt);font-weight:700}.spacer{height:14px}.reasons span,.fieldui>*,.hero>*,.paper,.calc>*{min-width:0;overflow-wrap:anywhere}.receipt{margin-top:12px}.receipt summary{font-size:14px;color:var(--cobalt);cursor:pointer;display:list-item;width:fit-content}.receipt ol{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;list-style:none;padding:0}.receipt li{font-size:13px;color:var(--muted);padding:7px 10px;background:#f0f4f9;border-radius:5px}.receipt li b{display:block;color:var(--ink)}.field input,.field textarea,.field select{font-size:16px}.samplelink{margin-top:11px;font-size:14px;cursor:pointer;color:var(--cobalt)}.extract label{margin-top:9px}.extract .row{margin-top:8px}.extract .note{flex:1}.extract button{flex:none}.extract summary{display:list-item;width:fit-content}.adv{font-size:13px;color:var(--muted);margin-top:14px}.cta-note{margin-top:10px}.sublabel{font-weight:700;line-height:1.5;font-size:15px}.reset{color:var(--cobalt);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+
+@container (max-width:745px){
+ table,tbody,tr,th,td{display:block}thead{display:none}tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}tr{border:1px solid var(--rule);border-radius:6px;min-width:0}td{white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right}td::before{content:attr(data-label);font:500 13px var(--sans);color:var(--muted);flex:none}tbody th{inset-block-start:0;z-index:1;color:var(--cobalt);background:#edf3ff}th,td{padding:6px 10px}tr:last-child td,td{border:0}td.money{font-size:14px}
+}
+@media(max-width:970px){
+ .wrap{padding:0 20px}.pitch{padding:27px 0 27px 28px}.hero{grid-template-columns:1.4fr 1fr}.pitch p{font-size:15px}.tabs small{display:none}.tabs button{justify-content:center}.case{padding:24px}.fieldui{gap:20px}.switch button{padding:7px 10px}.herofoot{flex-wrap:wrap;gap:8px 14px}.appeal{padding:24px}
+}
+@media(max-width:760px){
+ .tools a{display:none}.hero{grid-template-columns:1fr}.heroart{display:none}.pitch{padding:25px}.pitch p{font-size:15px}.hero h1{font-size:clamp(28px,6.5vw,39px)}.casehead,.footbox,.fieldui,.appeal{display:grid;grid-template-columns:1fr;gap:14px}.casehead{margin-bottom:17px}.casehead button,.appeal button{justify-self:start}.numbers{grid-template-columns:1fr 1fr;gap:15px 0}.numbers>div:nth-child(3){border-left:0;padding-left:0}.numbers b{font-size:24px}.tabs{gap:0;margin-top:18px}.tabs button{padding:12px 3px;font-size:15px;gap:6px;min-height:54px}.tabs .num{font-size:13px;padding:2px 4px}.prompt{display:block}.prompt strong{display:block;margin-bottom:4px}.appeal h2{font-size:21px}.endrow{gap:12px;font-size:12px}.mark{width:31px;height:31px}.brand{gap:8px;font-size:19px}.brand small{padding-left:9px;font-size:13px}.sitehead .wrap{min-height:60px}.tool{padding:8px 10px;min-height:37px;font-size:13px}.hero{margin-top:16px}
+}
+@media(max-width:520px){
+ .wrap{padding:0 12px}.pitch{padding:22px 17px}.pitch p{font-size:14px}.pitch .eyebrow{font-size:12px}.herofoot{font-size:14px}.herofoot small{font-size:12px}.case,.appeal{padding:19px 15px}.case h2{font-size:22px}.casehead p{font-size:14px}.tabs .num{display:none}.tabs button{font-size:14.5px}.switch{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.switch button{padding:8px 2px;font-size:13px}.numbers b{font-size:21px}.numbers>div{padding-left:12px}.paper{padding:16px}.brand small{font-size:12px}.cta-copy{padding:15px}.fieldgroup{gap:10px}.field{font-size:13px}.casehead{gap:12px}.casehead .sub{font-size:13px;padding:7px 10px;min-height:36px}.tools{gap:5px}.sitehead .wrap{gap:6px}.herofoot{margin-top:14px}.calc{font-size:13px}.calc .num{font-size:14px}.endrow{align-items:flex-start}.source{padding:12px}.quote{font-size:14px}.appeal{margin-top:15px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:320mm 220mm;margin:0}
+@media print{
+ html,body{background:white!important;color:var(--ink);font-size:15px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wrap{max-width:none;width:100%;padding:0;margin:0}.sitehead,.screen,.tabs,.casehead button,.endrow,.appeal,.cta-copy,.switch,.fieldgroup,.field,.reset,.herofoot,.screen-hide,button{display:none!important}
+ .page,.case[hidden]{display:block!important;position:relative;width:320mm;height:219.5mm;break-after:page;padding:13mm 16mm 14mm 16mm;margin:0;border:none;border-radius:0;background:#fff}
+ .page:last-of-type{break-after:auto}.only-print{display:block}.phead,.pg{display:flex}.phead{color:var(--muted);margin-bottom:30px;padding-bottom:13px;border-bottom:1px solid var(--rule);font-size:13px}.phead .brand{font-size:18px}.phead .mark{width:31px;height:31px}.phead .brand small{font-size:13px}
+ .pg{justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:1px solid var(--rule);padding-top:11px}.pg span:first-child{font-family:var(--sans)}
+ .hero{margin-top:0;grid-template-columns:1.1fr 1fr;border-radius:12px}.hero h1{font-size:39px}.pitch{padding:35px 0 38px 35px}.heroart svg{max-height:280px}.pitch p{font-size:16px}.introcase{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:32px}.introcase article{border-top:3px solid var(--cobalt);padding-top:13px}.introcase .num{color:var(--cobalt);font-size:15px;font-weight:700}.introcase b{font-size:19px}.introcase p{font-size:15px;margin-top:10px;line-height:1.8}.print-cta{margin-top:35px;border-top:1px solid var(--rule);padding-top:20px;line-height:1.9}.print-cta b{font-size:18px;margin-bottom:5px;display:block}
+ .casehead{margin-bottom:20px}.case h2{font-size:32px}.casehead p{font-size:16px;max-width:68em}.case .eyebrow{display:none}.case .phead{margin-bottom:22px}.case .footbox{margin-top:15px;padding-top:12px}.case .prompt{margin-top:13px}.case .paper{padding:17px 20px}.case .calc{padding:7px 0}.case .reasons{gap:6px}.case .adv{margin-top:10px}.case .quote{margin-top:8px;font-size:15px}.case .casehead{margin-bottom:17px}.case .quotelabel{padding-top:12px}.case .pg{bottom:8mm}.case .fieldprint{padding:10px 0}.numbers b{font-size:27px}.numbers{padding:3px 0 18px}
+ .footbox{margin-top:19px;gap:32px}.footbox p{font-size:14px}.footbox strong{font-size:15px}.tablebox{overflow:visible;max-height:none}.prompt{font-size:15px;padding:13px 16px}th,td{padding:10px 13px}
+ .fieldprint{padding:15px 0}.fieldprint p{font-size:15px;margin-top:8px}.fieldui{gap:31px}.source{font-size:15px}.paper{padding:21px 25px}.paper h3{font-size:22px}.calc{padding:9px 0;font-size:15px}.adv,.note{font-size:14px}.quote{font-size:16px}.fact .row{font-size:15px}
+}
+@media screen{.tools a.tool{display:inline-flex}.pitch p{max-width:32em}.herofoot small{font-size:13px}.tabs button{scroll-margin-top:15px}#cases{scroll-margin-top:5px}.cta-copy .adv{line-height:1.7}}
+@media screen and (max-width:480px){.sitehead .tool{padding:8px 10px;font-size:13px}.hero h1{font-size:clamp(25px,7.3vw,33px)}.pitch p{font-size:15px}.herofoot small{font-size:12px}}
+.keep{white-space:nowrap}
+</style></head><body id="start">
+
+<header class="sitehead"><div class="wrap"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="10" fill="#154bc2"/><path d="M8 24v6h10l6-6V10h-6v12l-2 2z" fill="#fff"/><path d="M28 10h6v20h-6z" fill="#a2e9f9"/><path d="M8 10h6v6H8z" fill="#92eac0"/></svg>佳豪<small>业务流程实验室</small></div><div class="tools"><a href="#contact">复核清单</a><a class="tool" href="./casebook.pdf" download="佳豪-企业AI案例册.pdf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>案例册 PDF</a></div></div></header>
+<main class="wrap">
+<section class="page" id="cover"><div class="phead"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="10" fill="#154bc2"/><path d="M8 24v6h10l6-6V10h-6v12l-2 2z" fill="#fff"/><path d="M28 10h6v20h-6z" fill="#a2e9f9"/><path d="M8 10h6v6H8z" fill="#92eac0"/></svg>佳豪<small>业务流程实验室</small></div><span>服务概览　 /　交互案例说明</span></div><div class="pg"><span>佳豪　企业 AI 交付　　虚构业务样本，本地计算</span><span>01　 /　04</span></div>
+<div class="hero"><div class="pitch"><div class="eyebrow">经销业务　 /　交互演示</div>
+<h1>企业业务复核助手</h1>
+<p>应收和到账都是 <span class="keep">24,000 元，</span>两笔差额却互相抵消了。<br>逐单找出错款，再试试改一分报价、查一句产品承诺。</p>
+<div class="herofoot"><a href="#demo-ledger" id="tryLedger">试一笔对账</a><small>虚构样本 · 本地规则 · 输入不上传</small></div></div><div class="heroart"><svg viewBox="0 0 472 263" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9dc6ff" opacity=".27"/></pattern><linearGradient id="card" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d7e9ff"/></linearGradient></defs>
+<rect x="15" y="0" width="445" height="265" fill="url(#dots)"/>
+<g transform="translate(56 31) rotate(-8 117 100)"><rect width="232" height="177" rx="10" stroke="#91bbfb" fill="#1c4082"/><rect x="18" y="20" width="48" height="8" rx="3" fill="#9bb9ed"/><path d="M18 49h190M18 72h190M18 95h190M18 118h190M18 141h190" stroke="#b3d3ff" stroke-opacity=".5"/><path d="M18 60h27M18 83h27M18 106h27M18 129h27" stroke="#cff1ff" stroke-width="4"/></g>
+<g transform="translate(116 42) rotate(3 125 94)"><rect width="255" height="185" x="4" y="6" fill="#081b43" opacity=".38" rx="11"/><rect width="255" height="185" rx="11" fill="url(#card)"/>
+<text x="19" y="29" fill="#244271" font-size="12" font-weight="bold" font-family="Consolas,monospace" letter-spacing="1.5">ORDER / RECEIPT</text><circle cx="226" cy="24" r="5" fill="#164cc4"/>
+<path d="M18 42h218" stroke="#a9c3e9"/><g font-family="Consolas,monospace" font-size="14" fill="#173963"><text x="20" y="66">1041</text><text x="120" y="66" text-anchor="end">4,800</text><text x="192" y="66" text-anchor="end">4,800</text>
+<rect x="12" y="77" width="231" height="24" rx="4" fill="#ffe3b3"/><rect x="12" y="106" width="231" height="24" rx="4" fill="#ffe3b3"/><text x="20" y="94">1042</text><text x="120" y="94" text-anchor="end">9,600</text><text x="192" y="94" text-anchor="end">9,000</text>
+<text x="20" y="123">1043</text><text x="120" y="123" text-anchor="end">3,600</text><text x="192" y="123" text-anchor="end">4,200</text><text x="20" y="152">1044</text><text x="120" y="152" text-anchor="end">6,000</text><text x="192" y="152" text-anchor="end">6,000</text></g>
+<path d="M214 61l4 4 7-9M214 148l4 4 7-9" stroke="#0c7454" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+<g transform="translate(330 103)"><path d="M0 27h21v28H0" stroke="#d17608" stroke-width="2.3"/><rect x="17" y="5" width="88" height="73" rx="10" fill="#07162e" opacity=".2"/><rect x="14" y="0" width="88" height="73" rx="10" fill="#ffcf79"/><text x="58" y="29" font-family="Consolas,monospace" font-size="21" text-anchor="middle" font-weight="bold" fill="#60340a">−600</text><path d="M27 37h61" stroke="#aa681a" opacity=".55"/><text x="58" y="60" font-family="Consolas,monospace" font-size="21" text-anchor="middle" font-weight="bold" fill="#60340a">+600</text></g></svg></div></div>
+<div class="only-print"><div class="introcase">
+<article><b><span class="num">01</span>　订单对账</b><p>到账总额与应收相同，两笔订单仍有差额。财务拿到逐单差异、回单编号和复核动作。</p></article>
+<article><b><span class="num">02</span>　询盘与报价</b><p>客户要求降价，销售先看折扣是否在权限内。对客草稿和内部审批理由分开交付。</p></article>
+<article><b><span class="num">03</span>　营销内容审核</b><p>初稿写了产品资料里没有的承诺。逐条查出处，再给运营一版可核实的改稿。</p></article>
+</div><div class="print-cta"><b>如何复核结果</b>切换样本或调整输入，对照预期结果逐项检查。对账要看回单，报价要看折扣与客户归属，卖点要能找到产品资料。<br><span class="note">本册使用虚构业务数据。原型以规则和示例文案演示关键判断。模型、业务系统及真实数据接入另行验证。</span></div></div></section>
+<nav class="tabs" id="cases" aria-label="切换交互案例">
+<button data-demo="ledger" aria-controls="ledger" aria-pressed="true"><span class="num">01</span><b>订单对账</b><small>财务</small></button>
+<button data-demo="sales" aria-controls="sales" aria-pressed="false"><span class="num">02</span><b>询盘与报价</b><small>销售</small></button>
+<button data-demo="content" aria-controls="content" aria-pressed="false"><span class="num">03</span><b>内容审核</b><small>运营</small></button>
+</nav>
+<section class="case page" id="ledger" aria-labelledby="ledger-title">
+<div class="phead"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="10" fill="#154bc2"/><path d="M8 24v6h10l6-6V10h-6v12l-2 2z" fill="#fff"/><path d="M28 10h6v20h-6z" fill="#a2e9f9"/><path d="M8 10h6v6H8z" fill="#92eac0"/></svg>佳豪<small>业务流程实验室</small></div><span>01　订单对账　 /　交互案例说明</span></div><div class="pg"><span>佳豪　企业 AI 交付　　虚构业务样本，本地计算</span><span>02　 /　04</span></div><div class="eyebrow only-print">01　 /　财务复核</div>
+<div class="casehead"><div><h2 id="ledger-title">总额对上了，<span class="keep">哪两笔订单还得查？</span></h2><p>把订单和银行回单按订单号核对。同一订单的多笔到账先合并，重复流水单列，差额按到账减应收计算。</p></div><button class="sub" id="csv">导出复核单</button></div>
+<div class="switch" role="group" aria-label="切换对账样本">
+<button data-set="offset" aria-pressed="true">错款抵消</button><button data-set="double" aria-pressed="false">重复流水</button><button data-set="ok" aria-pressed="false">分笔到账</button></div>
+<div id="summary" class="numbers" aria-live="polite"></div>
+<div class="tablebox" tabindex="0" role="region" aria-label="按订单号复核应收与到账">
+<table><caption class="sro">订单与回单明细，金额单位为人民币元</caption><thead><tr><th scope="col">订单号</th><th scope="col">回单编号</th><th scope="col" class="tRight">应收（元）</th><th scope="col" class="tRight">到账（元）</th><th scope="col" class="tRight">差额（元）</th><th scope="col">判断</th></tr></thead><tbody id="ledgerRows"></tbody></table>
+</div><details class="receipt screen" id="rawdata"><summary>核对原始回单</summary><ol id="slips"></ol></details><div class="prompt"><strong>给财务的复核单</strong><span id="verdict"></span></div>
+<div class="footbox"><p><strong>后续接入方式</strong>先读订单和回单导出表。AI 可从非标准附言提取单号，金额由程序按分核算。找不到唯一订单时交给财务，原账不改。</p><p><strong>怎么验收</strong>用已核过的账期回放。逐笔检查漏报、误报和回单出处，验证重复导入不会重复入账。试点阶段只输出复核单。</p></div>
+</section>
+
+<section class="case page" id="sales" aria-labelledby="sales-title" hidden>
+<div class="phead"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="10" fill="#154bc2"/><path d="M8 24v6h10l6-6V10h-6v12l-2 2z" fill="#fff"/><path d="M28 10h6v20h-6z" fill="#a2e9f9"/><path d="M8 10h6v6H8z" fill="#92eac0"/></svg>佳豪<small>业务流程实验室</small></div><span>02　询盘与报价　 /　交互案例说明</span></div><div class="pg"><span>佳豪　企业 AI 交付　　虚构业务样本，本地计算</span><span>03　 /　04</span></div><div class="eyebrow only-print">02　 /　销售协作</div>
+<div class="casehead"><div><h2 id="sales-title">客户要 80 台，112.50 元能直接答应吗？</h2><p>报价前先核客户归属，再计算数量阶梯和折扣。报价权限之外的请求，给主管留依据，给客户留一份稳妥的回信。</p></div><button class="sub" id="quoteReset">恢复样例</button></div>
+<div class="fieldui"><div>
+<p class="sublabel">根据数量与单价生成的询盘示例</p><div class="spacer"></div><blockquote class="source" id="mail" lang="en"></blockquote>
+<details class="extract screen" id="extract"><summary class="samplelink">换一封询盘试试</summary><label class="field">脱敏询盘<textarea id="sampleMail" maxlength="350" rows="3">Can you quote 100 units of T12 at CNY 108 each?</textarea></label><div class="row"><button class="sub" id="parse">提取到报价单</button><span class="note" role="status" id="parsedMsg">支持单款 T12 的数量和人民币单价，如“80 台 T12，单价 114 元”。</span></div></details><div class="fieldgroup"><label class="field">采购数量（台）<input id="qty" type="number" inputmode="numeric" min="1" max="100000" step="1" value="80"></label>
+<label class="field">目标单价（元）<input id="ask" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="112.50"></label></div>
+<label class="field">客户名录匹配结果<select id="crm"><option value="new">未命中历史客户</option><option value="owned">命中历史客户，另有负责人</option><option value="ambiguous">存在同名公司，归属待核实</option></select></label>
+<div class="only-print fieldprint"><strong>询盘摘要</strong><p>客户要采购 80 台 T12 标签机，目标单价 112.50 元，尚未确认交货期。示例客户未命中历史客户名录。</p></div>
+<p class="adv"><b class="ink">样例价目表 V3</b><br>1 至 49 台每台 128 元，50 至 99 台每台 120 元，100 台起每台 112 元。销售可在阶梯价内下调不超过 5%。</p>
+</div><div class="paper"><div class="push"><div class="caps">Q-1042　/　内部判断</div><span class="status warn" id="qState"></span></div>
+<div id="quoteCalc" aria-live="polite"></div>
+<div class="quotelabel"><b>对客回复草稿</b><small class="muted">待销售确认</small></div><p id="reply" class="quote" lang="en"></p>
+</div></div>
+<div class="prompt"><strong>下一步</strong><span id="qAction"></span></div>
+<div class="footbox"><p><strong>后续接入方式</strong>先用脱敏邮件、客户名录和有效价目表。AI 拆解需求并起草回复，授权规则由程序执行。归属不明、数量缺失或报价越权时暂停。</p>
+<p><strong>怎么验收</strong>销售用历史询盘盲测。专门测 49 与 50 台、99 与 100 台、折扣恰好 5% 和多让 1 分钱的边界。对客稿不能出现内部权限信息。</p></div>
+</section>
+<section class="case page" id="content" aria-labelledby="content-title" hidden>
+<div class="phead"><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="10" fill="#154bc2"/><path d="M8 24v6h10l6-6V10h-6v12l-2 2z" fill="#fff"/><path d="M28 10h6v20h-6z" fill="#a2e9f9"/><path d="M8 10h6v6H8z" fill="#92eac0"/></svg>佳豪<small>业务流程实验室</small></div><span>03　内容审核　 /　交互案例说明</span></div><div class="pg"><span>佳豪　企业 AI 交付　　虚构业务样本，本地计算</span><span>04　 /　04</span></div><div class="eyebrow only-print">03　 /　内容运营</div>
+<div class="casehead"><div><h2 id="content-title">这句“续航 30 天”，产品资料里有依据吗？</h2><p>运营想把产品资料改成详情页、口播稿和渠道介绍。先查每个卖点的出处，再把没有依据的承诺留给产品负责人。</p></div><button class="sub" id="copyReset">恢复样例</button></div>
+<div class="fieldui"><div><p class="sublabel">T12 标签机　产品资料 V2</p>
+<div class="fact"><div class="row"><span class="num">F01</span>机身净重 210 克，不含耗材</div><div class="row"><span class="num">F02</span>打印分辨率 203 dpi</div><div class="row"><span class="num">F03</span>支持 12 毫米标签纸，采用热敏打印</div></div>
+<label class="field">待审核文案<textarea id="draft" maxlength="300" rows="3">机身净重 210 克，续航 30 天，全网销量第一，支持 12 毫米标签纸。</textarea></label>
+<div class="only-print fieldprint"><b>收到的初稿</b><p>机身净重 210 克，续航 30 天，全网销量第一，支持 12 毫米标签纸。</p></div>
+<p class="adv screen">可修改重量、续航或其他描述。用逗号或句号分隔卖点。演示只核对样例字段和明确的承诺用语。</p>
+<div class="spacer"></div><div class="switch" role="group" aria-label="选择文案用途"><button data-copy="page" aria-pressed="true">详情页</button><button data-copy="video" aria-pressed="false">短视频口播</button><button data-copy="agent" aria-pressed="false">渠道介绍</button></div>
+</div><div class="paper"><div class="push"><div class="caps">T12　/　逐条核对</div><span id="proofState" class="status warn"></span></div>
+<div class="reasons" id="checks" aria-live="polite"></div>
+<div class="spacer"></div><div class="dash"></div><div class="quotelabel"><b id="draftLabel">详情页建议稿</b><small class="muted">仅使用产品资料</small></div><p id="clean" class="quote"></p><p class="adv">依据为 F01、F02、F03。文案须由运营终审。</p></div></div>
+<div class="prompt"><strong>发布前</strong><span id="contentNext"></span></div>
+<div class="footbox"><p><strong>后续接入方式</strong>由产品团队确认资料版本与可公开范围。AI 按渠道起草，程序核对数字、单位和引用，未证实的说法交给产品负责人复核。</p><p><strong>怎么验收</strong>让运营用历史审稿记录比对漏检和返工。检查过期参数、无来源的承诺和不同渠道的规格一致性。所有内容由人决定是否发布。</p></div>
+</section>
+<aside class="appeal" id="contact"><div><h2>换一个条件，结果还能对得上吗？</h2>
+<p>当前示例配有一份测试清单。先看预期结果，再回到上面改一个数，检查系统何时需要人工复核。</p></div>
+<button class="cta" aria-expanded="false" aria-controls="intake" id="discuss">查看测试清单</button></aside>
+<div class="cta-copy" id="intake" hidden><b>当前场景的测试清单</b><p id="brief"></p><div class="row"><button id="copy" class="major">复制清单</button><span id="copymsg" role="status"></span></div><p class="adv">请用虚构数据测试。页面不收集输入，请勿粘贴真实客户资料或业务流水。</p></div>
+<footer class="endrow"><span>虚构企业样例。当前演示使用本地规则与示例文案，不调用外部模型，不连接业务系统。</span><a href="#start">回到顶部</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const money=c=>(c/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const assign=(el,t)=>{el.textContent=t;return el};
+const node=(t,txt,cls='')=>{const n=assign(document.createElement(t),txt);n.className=cls;return n};
+function group(key,run){
+  const items=[...document.querySelectorAll('[data-'+key+']')];
+  const set=x=>{items.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===x)));run(x)};
+  items.forEach(b=>b.addEventListener('click',()=>set(b.dataset[key])));
+  return set
+}
+const state=(el,txt,warn)=>{assign(el,txt);el.className='status'+(warn?' warn':'')};
+const scenarios={
+  offset:[[41,480000],[42,900000],[43,420000],[44,240000],[44,360000]],
+  double:[[41,480000],[42,960000],[43,360000],[44,240000],[44,360000],[44,360000]],
+  ok:[[41,480000],[42,960000],[43,360000],[44,240000],[44,360000]]
+};
+const orders=[[41,480000],[42,960000],[43,360000],[44,600000]];let exportRows=[],activeSet='offset';
+function reconcile(mode){
+  const lines=scenarios[mode].map(([id,n],i)=>({id,amount:n,ref:'R-0'+Math.min(i+1,5)}));
+  const unique=new Map(),dupes=[];
+  for(const l of lines){if(unique.has(l.ref)){dupes.push(l)}else unique.set(l.ref,l)}
+  const rows=orders.map(([id,due])=>{
+    const hits=[...unique.values()].filter(l=>l.id===id);
+    const paid=hits.reduce((s,l)=>s+l.amount,0),diff=paid-due,dup=dupes.some(d=>d.id===id);
+    return {ref:'A-10'+id,docs:hits.map(l=>l.ref).join(' / '),parts:hits.map(l=>money(l.amount)).join(' + '),due,paid,diff,dup,txt:dup?'复核重复流水':diff<0?'少收待查':diff>0?'多收待查':hits.length>1?'分笔相符':'相符'}
+  });
+  return {rows,dupes,due:rows.reduce((s,l)=>s+l.due,0),paid:rows.reduce((s,l)=>s+l.paid,0),flags:rows.filter(l=>l.diff||l.dup).length}
+}
+function ledger(mode){
+  activeSet=mode;const {rows,due,paid,flags,dupes}=reconcile(mode);
+  assign($('ledger-title'),{offset:'总额对上了，哪两笔订单还得查？',double:'同一张回单导入两次，到账会翻倍吗？',ok:'一张订单分两笔付，为什么还能核对上？'}[mode]);
+  $('slips').replaceChildren();scenarios[mode].forEach(([id,amount],i)=>{const li=node('li','');li.append(node('b','R-0'+Math.min(5,i+1)+'　A-10'+id),node('span','¥'+money(amount)+(i===5?'　重复编号':'')));$('slips').append(li)});
+  $('summary').replaceChildren();$('ledgerRows').replaceChildren();
+  [['订单应收','¥'+money(due)],['核对后到账','¥'+money(paid)],['净差额','¥'+money(paid-due)],['需复核订单',flags+' / '+rows.length]].forEach(([label,val],i)=>{const div=node('div','');div.append(node('span',label),node('b',val,i===3&&flags?'warn':''));$('summary').append(div)});
+  exportRows=[['订单号','回单编号（去重后）','到账组成（元）','应收（元）','到账（元）','差额（元）','判断','重复回单编号']];
+  for(const r of rows){
+    const tr=node('tr','',r.diff||r.dup?'flag':'');const th=node('th',r.ref);th.scope='row';tr.append(th);
+    const vals=[r.docs,money(r.due),money(r.paid),(r.diff>0?'+':'')+money(r.diff),r.txt];
+    vals.forEach((val,i)=>{const td=node('td',i===4?'':val,i===0?'num':i<4?'money'+(i===3&&r.diff?' warn':''):'');td.dataset.label=['回单编号','应收（元）','到账（元）','差额（元）','判断'][i];if(i===4)td.append(node('span',val,'status'+(r.dup||r.diff?' warn':'')));tr.append(td)});
+    $('ledgerRows').append(tr);exportRows.push([r.ref,r.docs,r.parts,(r.due/100).toFixed(2),(r.paid/100).toFixed(2),(r.diff/100).toFixed(2),r.txt,r.dup?dupes.map(x=>x.ref).join(' / '):''])
+  }
+  assign($('verdict'),mode==='offset'?'A-1042 少收 600 元，A-1043 多收 600 元。先查 R-02 和 R-03 的付款附言，确认是否挂错订单。查清前，两单都保留待核状态。':mode==='double'?'R-05 出现两次，第二条 3,600 元暂不计入。请核对回单原件与流水编号，再决定是否排除重复记录。':'A-1044 的 R-04 到账 2,400 元，R-05 到账 3,600 元，合计与 6,000 元应收相符。四笔订单均已核对。')
+}
+const chooseSet=group('set',ledger);chooseSet('offset');
+$('csv').addEventListener('click',()=>{
+ const csv=exportRows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='订单复核单-'+({offset:'错款抵消',double:'重复流水',ok:'分笔到账'})[activeSet]+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+});
+function price(qty,ask,crm){
+ const unit=qty>=100?11200:qty>=50?12000:12800;
+ const low=unit*95/100;
+ const action=crm==='owned'?'移交原负责人':crm==='ambiguous'?'先核实归属':ask<low?'转主管审批':'销售可复核';
+ return {unit,low,action,discount:100*(unit-ask)/unit,total:qty*ask}
+}
+function sales(){
+ const qty=/^\d+$/.test($('qty').value)?Number($('qty').value):NaN,ask=Math.round(Number($('ask').value)*100),crm=$('crm').value;
+ $('quoteCalc').replaceChildren();
+ if(!Number.isSafeInteger(qty)||qty<1||qty>100000||!/^\d+(\.\d{1,2})?$/.test($('ask').value)||ask<1||ask>100000000){
+  assign($('sales-title'),'缺少关键信息，能继续报价吗？');assign($('mail'),'待补充有效的询盘数量和目标单价。');state($('qState'),'待补信息',true);assign($('reply'),'暂停生成。');assign($('qAction'),'请填写 1 至 100,000 的整数台数，以及 0.01 至 1,000,000 元的单价，最多保留两位小数。');return;
+ }
+ const {unit,low,action,discount,total}=price(qty,ask,crm);
+ assign($('sales-title'),'客户要 '+qty.toLocaleString('zh-CN')+' 台，单价 '+money(ask)+' 元能直接答应吗？');
+ assign($('mail'),'“Can you supply '+qty.toLocaleString('en-US')+' T12 label printers at CNY '+money(ask)+' each?”');
+ state($('qState'),action,crm!=='new'||ask<low);
+ const line=(title,value)=>{const div=node('div','','calc');div.append(node('span',title),node('b',value,'num'));$('quoteCalc').append(div)};
+ line('适用阶梯价','¥'+money(unit)+' / 台');line('客户目标总价','¥'+money(total));line('相对阶梯价',discount<=0?'无需折扣':'降价 '+discount.toFixed(2)+'%');line('销售权限内最低单价','¥'+money(low));
+ const locked=crm!=='new'||ask<low;
+ assign($('reply'),crm!=='new'?'Thanks for your inquiry. We’ll confirm your account contact and follow up with a single quote.':locked?'Thanks for your inquiry about '+qty+' T12 printers. We’re checking pricing and lead time. Could you share the delivery city and your preferred arrival date?':'For '+qty+' T12 printers, our proposed unit price is CNY '+money(ask)+'. Could you confirm the delivery city and target date so we can check shipping costs and timing?');
+ assign($('qAction'),crm==='owned'?'客户已有负责人。将本次询盘附到原客户记录，由原负责人跟进，避免两份报价同时发出。':crm==='ambiguous'?'同名不代表同一客户。先请销售核对公司域名和原始记录，暂不出价。':ask<low?'目标价比授权下限每台低 '+money(low-ask)+' 元，整单相差 '+money((low-ask)*qty)+' 元。先交主管确认，核实交期后再由销售回复。':'目标单价在示例授权范围内。请销售再确认税费、运费和交期，确认之前不会发送。')
+}
+for(const id of ['qty','ask','crm'])$(id).addEventListener('input',sales);
+$('parse').addEventListener('click',()=>{
+ const str=$('sampleMail').value.trim().replace(/\b[1-9]\d{0,2}(?:,\d{3})+\b/g,n=>n.replace(/,/g,''));
+ const units=[...str.matchAll(/(?:^|[^a-z0-9.,])([1-9]\d{0,5})\s*(?:台|件|units?\b|pcs\b|T12\b)/ig)];
+ const prices=[...str.matchAll(/(?:CNY|RMB|¥|￥|单价(?:为)?|每台)\s*(\d+(?:\.\d{1,2})?)(?![\d.,]\d|\d|[a-z])/ig)];
+ const valid=!/(?:^|\D)[-−]\s*\d|\d\s*[-~至到]\s*\d/.test(str)&&/\bT12\b/i.test(str)&&units.length===1&&prices.length===1&&Number(units[0][1])<=100000&&Number(prices[0][1])>0&&Number(prices[0][1])<=1000000&&!/USD|EUR|GBP|JPY|HKD|CAD|AUD|\$|€|£|美元|欧元|英镑|日元|港元|港币|(?!T12\b)[A-Z]\d{2,}(?!\w)/i.test(str);
+ $('qty').value=valid?units[0][1]:'';$('ask').value=valid?prices[0][1]:'';
+ assign($('parsedMsg'),valid?'已提取到下方，原始来信保留在此。请核实数量与币种。':'未能唯一识别 T12 数量和人民币单价，已暂停报价。请在下方手动核实。');sales()
+});
+function resetSales(){$('extract').open=false;$('sampleMail').value='Can you quote 100 units of T12 at CNY 108 each?';assign($('parsedMsg'),'支持单款 T12 的数量和人民币单价，如“80 台 T12，单价 114 元”。');$('qty').value='80';$('ask').value='112.50';$('crm').value='new';sales()}
+$('quoteReset').addEventListener('click',resetSales);sales();
+
+const original=$('draft').value;
+const material={
+ page:['详情页建议稿','T12 便携标签机，机身净重 210 克（不含耗材）。支持 12 毫米标签纸，采用热敏打印，分辨率 203 dpi。'],
+ video:['短视频口播稿','00–04 秒　拿起 T12，机身净重 210 克，不含耗材。\n04–10 秒　装入 12 毫米标签纸，按下打印键。\n10–15 秒　镜头推近标签，展示 203 dpi 热敏打印效果。'],
+ agent:['渠道介绍建议稿','选型请先核对标签纸宽度。T12 支持 12 毫米标签纸，采用 203 dpi 热敏打印。机身净重 210 克，不含耗材。']
+};
+let channel='page';
+function checkClaim(raw){
+ const t=raw.toLowerCase().replace(/\s/g,'');
+ if(/续航|电池/.test(t))return ['待补证','缺少续航测试条件和结果'];
+ if(/第一|领先|冠军|最好|唯一|全网|销量/.test(t))return ['待补证','缺少统计范围、周期和来源'];
+ if(/^(?:t12)?机身净重210(?:克|g)(?:[（(]?不含耗材[）)]?)?$/.test(t)) return ['F01',t.includes('不含耗材')?'与规格表相符':'补全“不含耗材”的口径'];
+ if(/^(?:t12)?(?:打印)?分辨率(?:为)?203dpi$/.test(t))return ['F02','与规格表相符'];
+ if(/^(?:t12)?(?:支持|适配)?12(?:毫米|mm)标签纸$/.test(t)||/^(采用)?热敏打印$/.test(t))return ['F03','与规格表相符'];
+ return ['需复核','没有对应的完整依据'];
+}
+function content(){
+ const pieces=$('draft').value.split(/[，,。！？；;\n]/).map(s=>s.trim()).filter(Boolean);
+ assign($('content-title'),$('draft').value===original?'这句“续航 30 天”，产品资料里有依据吗？':'这份文案里，哪些卖点能找到依据？');
+ const notes=pieces.map(x=>[x,...checkClaim(x)]);let attention=0;$('checks').replaceChildren();
+ for(const [claim,basis,why] of notes){const issue=!basis.startsWith('F');if(issue)attention++;const p=node('p','');p.append(node('b',basis,'status'+(issue?' warn':'')),node('span','“'+claim+'”　'+why));$('checks').append(p)}
+ state($('proofState'),!notes.length?'待输入':attention?attention+' 条需复核':'已找到对应资料',!notes.length||!!attention);
+ assign($('draftLabel'),material[channel][0]);assign($('clean'),material[channel][1]);
+ assign($('contentNext'),!notes.length?'请填写需要审核的卖点。右侧建议稿始终依据产品资料生成。':attention?'把待复核的说法退回产品负责人，补齐来源再决定是否使用。建议稿仅引用当前资料，不带入待证实的承诺。':'请再确认资料版本、适用型号和渠道要求。样例规则只覆盖列出的字段，仍需运营终审。')
+}
+const chooseCopy=group('copy',x=>{channel=x;content()});
+$('draft').addEventListener('input',content);
+function resetCopy(){$('draft').value=original;chooseCopy('page')}
+$('copyReset').addEventListener('click',resetCopy);content();
+let active='ledger';
+const examples={
+ ledger:['错款抵消　合计差额为 0，逐笔看到两笔相反的 600 元差额。','重复流水　同一回单只计一次，重复记录单独提示。','分笔到账　两笔款项合并计入同一订单，复核单中保留两张回单。'],
+ sales:['输入 80 台，目标单价 114 元。检查授权下限与销售复核提示。','将单价改为 113.99 元。结果应转主管审批，回复中不承诺价格。','将客户改为已有负责人。检查交接提示是否优先于报价审批。'],
+ content:['保留默认文案。续航和销量缺少依据，应有两条待核实。','只输入“机身净重 210 克”。对照产品资料，注意不含耗材。','把 210 改成 220。检查复核提示，确认参考稿仍使用资料中的数值。']
+};
+function setBrief(){assign($('brief'),examples[active].map((s,i)=>(i+1)+'. '+s).join('\n'));assign($('copymsg'),'')}
+const switchDemo=group('demo',key=>{active=key;for(const id of Object.keys(examples))$(id).hidden=id!==key;setBrief()});
+function routeDemo(){
+ const match=location.hash.match(/^#demo-(ledger|sales|content)$/);
+ if(match){switchDemo(match[1]);$('cases').scrollIntoView({block:'start',behavior:'instant'})}
+}
+switchDemo('ledger');routeDemo();
+window.addEventListener('hashchange',routeDemo);
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>{
+ if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'','#demo-'+btn.dataset.demo);
+}));
+$('tryLedger').addEventListener('click',()=>{switchDemo('ledger');$('cases').scrollIntoView({block:'start'})});
+$('discuss').addEventListener('click',()=>{const box=$('intake');box.hidden=!box.hidden;$('discuss').setAttribute('aria-expanded',String(!box.hidden));assign($('discuss'),box.hidden?'查看测试清单':'收起测试清单');if(!box.hidden)box.scrollIntoView({block:'nearest'})});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('brief').innerText);assign($('copymsg'),'测试清单已复制。')}catch{const r=document.createRange();r.selectNodeContents($('brief'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);assign($('copymsg'),'内容已选中，请用系统复制功能。')}});
+
+let saved=null;
+addEventListener('beforeprint',()=>{if(saved)return;saved={raw:$('sampleMail').value,parsed:$('parsedMsg').innerText,open:$('extract').open,mode:activeSet,qty:$('qty').value,ask:$('ask').value,crm:$('crm').value,text:$('draft').value,ch:channel};chooseSet('offset');resetSales();resetCopy()});
+addEventListener('afterprint',()=>{if(!saved)return;chooseSet(saved.mode);$('sampleMail').value=saved.raw;assign($('parsedMsg'),saved.parsed);$('extract').open=saved.open;$('qty').value=saved.qty;$('ask').value=saved.ask;$('crm').value=saved.crm;sales();$('draft').value=saved.text;chooseCopy(saved.ch);saved=null});
+</script></body></html>
